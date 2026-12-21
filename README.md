@@ -20,7 +20,7 @@ The demo starts with **fictional listings** and does not refresh live feeds on l
 
 1. Type **Python, SQL, analytics** in **Skill match**. Compare the order and the matched terms.
 2. Choose **Remote from India** and see the US-only example excluded.
-3. Open **Analytics** to see shortlist stages, follow-ups, and missing work-mode data.
+3. Open **Analytics** and select **Interview** to jump to those applications in your shortlist. Use **Review follow-ups** to open the Today queue, or choose another stage in **Your shortlist**.
 
 For live discovery, run **python v3app.py**. On Windows, **py -3 v3app.py** is also an option.
 

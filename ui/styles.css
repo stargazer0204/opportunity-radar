@@ -25,3 +25,5 @@ dialog{width:min(680px,calc(100vw - 20px));max-height:calc(100vh - 26px);overflo
 .skill-rank{display:grid;grid-template-columns:minmax(150px,1fr) minmax(160px,1fr);gap:9px;align-items:end;margin-top:9px}.skill-rank p{margin:0;color:var(--muted);font-size:.76rem;line-height:1.35;padding-bottom:3px}.job .skill-evidence{color:var(--accent);font-size:.76rem}
 .insight-tiles,.insight-charts{display:grid;gap:10px;margin:12px 0}.insight-tiles{grid-template-columns:repeat(auto-fit,minmax(min(152px,100%),1fr))}.insight-charts{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
 .kpi{font-size:1.9rem;color:var(--accent);line-height:1.1}.bar-line{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:9px 0;font-size:.85rem}.bar-line meter{width:100%;grid-column:1/-1;height:9px}
+
+#shortlistStageField{margin-top:9px}.bar-line>.text-button{justify-self:start;text-align:left}
