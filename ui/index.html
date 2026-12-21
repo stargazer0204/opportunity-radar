@@ -62,6 +62,9 @@
 <label><span>Work mode</span><select id="workMode"><option value="">Any work mode</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="onsite">On-site</option><option value="unknown">Not stated</option></select></label>
 <label><span>Work location or scope</span><select id="geoScope"><option value="">Anywhere / any scope</option><option value="from_india">Remote from India (listing)</option><option value="india">India listed</option><option value="worldwide">Worldwide stated</option><option value="international">Outside India / restricted</option><option value="unknown">Scope not stated</option></select></label>
 </div>
+<div id="shortlistStageField" class="filter-where" hidden>
+<label><span>Application stage</span><select id="shortlistStage"><option value="">All stages</option></select></label>
+</div>
 <div class="presets" aria-label="Quick filters"><span>QUICK FILTERS</span><button type="button" data-preset="indiaRemote" class="text-button">Remote from India</button><button type="button" data-preset="internships" class="text-button">All internships</button><button type="button" data-preset="freelance" class="text-button">Freelance projects &amp; roles</button></div>
 <div class="skill-rank">
 <label><span>Skill match</span><input id="skillQuery" type="search" maxlength="180" placeholder="Try Python, SQL, analytics" autocomplete="off"></label>
@@ -83,7 +86,7 @@
 <div class="watch-top"><div><h2>Program watchlist</h2><p class="meta">Official pages and marketplaces to check directly. These are not verified open listings.</p></div>
 <label>Category <select id="watchCategory"><option value="">All categories</option></select></label></div>
 <div id="watchResults" class="watch-results"></div></section>
-<div id="resultHead" class="results-head"><div><h2 id="resultsTitle">Browse opportunities</h2><span id="resultCount" role="status"></span></div><button id="export" class="button subtle">Export shortlist</button></div>
+<div id="resultHead" class="results-head"><div><h2 id="resultsTitle" tabindex="-1">Browse opportunities</h2><span id="resultCount" role="status"></span></div><button id="export" class="button subtle">Export shortlist</button></div>
 <div id="resultLayout" class="results-layout">
 <section id="results" class="results" aria-label="Opportunity results"></section>
 <aside id="detail" class="detail" aria-label="Selected opportunity" tabindex="-1"></aside>

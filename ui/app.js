@@ -111,6 +111,7 @@ function render(){
  $("filters").hidden=watching||insights||s.view==="Today"&&s.queue!=="unseen";
  $("presetBar").hidden=s.view==="Today";
  $("resultHead").hidden=$("resultLayout").hidden=watching||insights;
+ $("shortlistStageField").hidden=s.view!=="Saved";
 
  $("refresh").disabled=f.refreshing;$("refresh").textContent=f.refreshing?"Refreshing…":"Refresh sources";
  $("sync").textContent=f.refreshing?"Checking public sources…":f.code==="error"?"Refresh couldn't finish":f.last_attempt?(f.job.length+f.global.length+f.competition.length)+"/"+(f.job_total+Object.keys(f.global_sources).length+2)+" sources reached":"Showing bundled listings";
@@ -143,13 +144,15 @@ function render(){
 function rows(){
  const q=$("query").value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean),ft=$("fit").value,role=$("role").value,
        pay=Number($("minPay").value)||0, now=Date.now(), soon=$("soon").checked, mode=$("workMode").value, geo=$("geoScope").value;
+ const stage=s.view==="Saved"?$("shortlistStage").value:"";
  return s.data.items.filter(r=>{
    if(s.view==="Today"){
      if(s.queue==="deadlines")return r.deadline_soon;
      if(s.queue==="followups")return r.followup_due;
      if(!r.unseen||!r.active)return false;
    }
-   if(s.view==="Saved"&&!r.stage||s.view==="Drafts"&&!r.draft)return false;
+   if(s.view==="Saved"&&(!r.stage||(stage&&r.stage!==stage)))return false;
+   if(s.view==="Drafts"&&!r.draft)return false;
    if(s.view==="Other jobs"){if(!["Part-time","Contract","Unspecified"].includes(r.kind))return false}
    else if(!["Explore","Saved","Drafts","Today"].includes(s.view)&&r.kind!==s.view)return false;
    if(!["Saved","Drafts"].includes(s.view)&&!r.active)return false;
@@ -312,27 +315,31 @@ async function savePreset(e){
 function renderInsights(){
  const d=s.data.insights,root=$("insightsPanel");
  const tiles=el("div",undefined,"insight-tiles");
- for(const [label,value,definition] of [
+ for(const [label,value,definition,queue] of [
    ["Applications dated",d.applied_with_date,"Shortlisted records with an applied-on date."],
-   ["Follow-ups due",d.followup_due,"Open records with an action date today or earlier."],
-   ["Deadlines soon",d.deadline_soon,"Open shortlist deadlines in the next seven days."],
+   ["Follow-ups due",d.followup_due,"Open records with an action date today or earlier.","followups"],
+   ["Deadlines soon",d.deadline_soon,"Open shortlist deadlines in the next seven days.","deadlines"],
    ["Remote from India",d.india_remote,"Active jobs listing India or worldwide as remote scope."]
  ]){
-   tiles.append(attach(el("article",undefined,"watch-card"),el("p",label,"meta"),el("strong",String(value),"kpi"),el("p",definition,"meta")));
+   const tile=attach(el("article",undefined,"watch-card"),el("p",label,"meta"),el("strong",String(value),"kpi"),el("p",definition,"meta"));
+   if(queue&&value)tile.append(button(queue==="followups"?"Review follow-ups":"Review deadlines",()=>openInsightQueue(queue),"text-button"));
+   tiles.append(tile);
  }
- function bars(title,counts,empty){
+ function bars(title,counts,empty,drillDown=false){
    const article=attach(el("article",undefined,"watch-card"),el("h3",title));
    const entries=Object.entries(counts);
    const max=Math.max(...entries.map(x=>x[1]),1);
    if(!entries.length)article.append(el("p",empty,"meta"));
    for(const [name,n] of entries){
-     const label=attach(el("label",undefined,"bar-line"),el("span",name),el("strong",String(n)));
-     const bar=el("meter");bar.min=0;bar.max=max;bar.value=n;label.append(bar);article.append(label);
+     const label=drillDown?button(name,()=>openInsightStage(name),"text-button"):el("span",name);
+     if(drillDown)label.setAttribute("aria-label","View "+name+" shortlist entries ("+n+")");
+     const line=attach(el("div",undefined,"bar-line"),label,el("strong",String(n)));
+     const bar=el("meter");bar.min=0;bar.max=max;bar.value=n;bar.setAttribute("aria-label",name);line.append(bar);article.append(line);
    }
    return article;
  }
  const charts=attach(el("div",undefined,"insight-charts"),
-   bars("Current shortlist stages",d.pipeline,"Save a listing to start tracking your pipeline."),
+   bars("Current shortlist stages",d.pipeline,"Save a listing to start tracking your pipeline.",true),
    bars("Active inventory by type",d.by_kind,"Refresh a source to load listings."));
  const missing=d.active_work?Math.round(100*d.unknown_mode/d.active_work):0;
  const caption=d.active_work?d.unknown_mode+" of "+d.active_work+" active work listings ("+missing+"%) have no clear work mode. ":"No active work listings loaded. ";
@@ -360,8 +367,21 @@ function renderWatchlist(){
 function goto(view){
  s.view=view;s.max=24;s.selected=null;document.querySelector(".results-layout").classList.remove("mobile-detail");render();
 }
+function openInsightStage(stage){
+ resetFilters();
+ s.preset="";
+ $("shortlistStage").value=stage;
+ goto("Saved");
+ $("resultsTitle").focus();
+}
+function openInsightQueue(queue){
+ resetFilters();
+ s.queue=queue;
+ goto("Today");
+ $("resultsTitle").focus();
+}
 function resetFilters(){
- for(const k of ["query","role","fit","minPay","workMode","geoScope","skillQuery"])$(k).value="";
+ for(const k of ["query","role","fit","minPay","workMode","geoScope","skillQuery","shortlistStage"])$(k).value="";
  s.jobsOnly=false;$("early").checked=true;$("newOnly").checked=false;$("soon").checked=false;$("sort").value="recommended";s.max=24;
 }
 function showProfile(){
@@ -475,6 +495,9 @@ $("savePreset").addEventListener("click",()=>{$("presetName").value="";$("preset
 $("presetForm").addEventListener("submit",savePreset);
 $("deletePreset").addEventListener("click",async()=>{const name=$("presets").value;if(!name||!confirm("Remove saved search “"+name+"”?"))return;try{await request("preset",{name,remove:true});s.preset="";await load();toast("Saved search removed.")}catch(e){toast(e.message)}});
 $("trackerForm").addEventListener("submit",saveTracker);
+const shortlistStages=$("shortlistStage");
+for(const stage of stages){const option=el("option",stage);option.value=stage;shortlistStages.append(option)}
+shortlistStages.addEventListener("change",()=>{s.max=24;s.selected=null;render()});
 let skillTimer;
 $("skillQuery").addEventListener("input",()=>{
  clearTimeout(skillTimer);
