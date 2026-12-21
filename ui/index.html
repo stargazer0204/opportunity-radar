@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Opportunity Radar</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="styles.css"><script defer src="relevance.js"></script><script defer src="app.js"></script></head>
+<body>
+<a href="#main" class="skip">Skip to opportunities</a>
+<div class="shell">
+<aside class="rail">
+<div class="brand"><img src="mark.svg" width="36" height="36" alt=""><div><strong>Opportunity Radar</strong><small>GLOBAL · VERSION 5</small></div></div>
+<p class="nav-label">DISCOVER</p>
+<nav id="nav" aria-label="Views">
+<button data-view="Today"><span class="nav-icon">◷</span><span>Today</span><span id="todayCount" class="number">0</span></button>
+<button data-view="Explore" aria-current="page"><span class="nav-icon">◈</span><span>Explore</span></button>
+<button data-view="Internship"><span class="nav-icon">▤</span><span>Internships</span></button>
+<button data-view="Full-time"><span class="nav-icon">▥</span><span>Full-time</span></button>
+<button data-view="Freelance"><span class="nav-icon">↗</span><span>Freelance</span></button>
+<button data-view="Other jobs"><span class="nav-icon">≡</span><span>Other jobs</span></button>
+<button data-view="Competition"><span class="nav-icon">◇</span><span>Competitions</span></button>
+<button data-view="Funding"><span class="nav-icon">◎</span><span>Funding</span></button>
+</nav>
+<p class="nav-label">WORKSPACE</p>
+<nav id="workspace" aria-label="Workspace">
+<button data-view="Saved"><span class="nav-icon">☆</span><span>Shortlist</span><span id="savedCount" class="number">0</span></button>
+<button data-view="Insights"><span class="nav-icon">▥</span><span>Analytics</span></button>
+<button data-view="Watchlist"><span class="nav-icon">◎</span><span>Program watchlist</span></button>
+<button data-view="Drafts"><span class="nav-icon">▱</span><span>Outreach drafts</span></button>
+<button id="profileOpen"><span class="nav-icon">⚙</span><span>Profile &amp; refresh</span></button>
+</nav>
+<div class="rail-bottom">
+<div class="local-label"><span class="tiny-dot"></span><span>ON-DEVICE WORKSPACE</span></div>
+<p>No account needed. Shortlists and drafts stay on this PC.</p>
+<button id="coverageOpen" class="source-button">Sources &amp; coverage</button>
+</div>
+</aside>
+<div class="work">
+<header class="top"><div class="breadcrumb">Workspace <span>/</span> <span id="crumb">Explore</span></div>
+<div class="top-right"><span id="sync" role="status">Opening local data…</span><button id="refresh" class="button subtle">Refresh sources</button></div></header>
+<main id="main" tabindex="-1">
+<section class="hero">
+<div class="hero-content"><span class="overline" id="heroTag"><i></i> GLOBAL DISCOVERY · EARLY CAREERS</span><h1 id="heroTitle">Find your next move.</h1>
+<p id="heroDesc">Find internships, jobs, freelance projects and competitions. Filter by where you can actually work.</p>
+<button class="button primary" id="heroAction">Set graduation &amp; degree</button></div>
+<div class="radar" aria-hidden="true"><svg viewBox="0 0 360 260" fill="none"><circle cx="214" cy="147" r="128"/><circle cx="214" cy="147" r="96"/><circle cx="214" cy="147" r="64"/><circle cx="214" cy="147" r="32"/><path d="M214 16v242M85 147h270m-141 0L309 57"/><path class="beam" d="M214 147 309 57A130 130 0 0 1 342 153Z"/><circle class="ping" cx="276" cy="106" r="5"/><circle class="ping" cx="168" cy="181" r="4"/><circle class="ping" cx="221" cy="220" r="3"/></svg></div>
+</section>
+<div class="metrics" aria-label="Opportunity overview">
+<button data-metric="all"><small>Open listings</small><strong id="mActive">0</strong></button>
+<button data-metric="potential"><small>Potential job matches</small><strong id="mMatching">0</strong></button>
+<button data-metric="new"><small>New since refresh</small><strong id="mNew">0</strong></button>
+<button data-metric="saved"><small>Your shortlist</small><strong id="mSaved">0</strong></button>
+</div>
+<section id="todayControls" class="today-controls" aria-label="Today queues" hidden>
+<button type="button" class="button subtle" data-queue="unseen">Unseen <strong id="countUnseen">0</strong></button>
+<button type="button" class="button subtle" data-queue="deadlines">Due within 7 days <strong id="countDeadlines">0</strong></button>
+<button type="button" class="button subtle" data-queue="followups">Follow-ups due <strong id="countFollowups">0</strong></button>
+</section>
+<section id="filters" class="filters" aria-label="Filter opportunities">
+<div class="filter-top">
+<label class="search"><span>Search</span><input id="query" type="search" placeholder="Role, employer, city…" autocomplete="off"></label>
+<label><span>Role</span><select id="role"><option value="">All roles</option></select></label>
+<label><span>Eligibility</span><select id="fit"><option value="">Any fit</option><option value="potential">Potential match</option><option value="check">Needs checking</option><option value="not_fit">Doesn't fit</option></select></label>
+<label><span>Sort</span><select id="sort"><option value="recommended">Recommended</option><option value="similarity">Skill similarity (ML)</option><option value="newest">Newest published</option><option value="deadline">Deadline</option><option value="pay">Disclosed pay first</option><option value="alpha">Employer A–Z</option></select></label>
+</div>
+<div class="filter-where">
+<label><span>Work mode</span><select id="workMode"><option value="">Any work mode</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="onsite">On-site</option><option value="unknown">Not stated</option></select></label>
+<label><span>Work location or scope</span><select id="geoScope"><option value="">Anywhere / any scope</option><option value="from_india">Remote from India (listing)</option><option value="india">India listed</option><option value="worldwide">Worldwide stated</option><option value="international">Outside India / restricted</option><option value="unknown">Scope not stated</option></select></label>
+</div>
+<div class="presets" aria-label="Quick filters"><span>QUICK FILTERS</span><button type="button" data-preset="indiaRemote" class="text-button">Remote from India</button><button type="button" data-preset="internships" class="text-button">All internships</button><button type="button" data-preset="freelance" class="text-button">Freelance projects &amp; roles</button></div>
+<div class="skill-rank">
+<label><span>Skill match</span><input id="skillQuery" type="search" maxlength="180" placeholder="Try Python, SQL, analytics" autocomplete="off"></label>
+<p id="skillInfo" role="status">Optional. Ranks titles and role tags on this PC, not your hiring chances.</p>
+</div>
+<div id="presetBar" class="filter-where preset-bar">
+<label><span>Saved searches</span><select id="presets"><option value="">Choose saved search…</option></select></label>
+<div class="line preset-actions"><button id="savePreset" type="button" class="button subtle">Save this search</button><button id="deletePreset" type="button" class="button quiet" disabled>Remove selected</button></div>
+</div>
+<div class="filter-bottom">
+<label><input type="checkbox" id="early" checked> Early-career job titles only</label>
+<label><input type="checkbox" id="newOnly"> New only</label>
+<label><input type="checkbox" id="soon"> Due within 7 days</label>
+<label class="mini-pay">Min. INR stipend <input id="minPay" type="number" placeholder="₹/mo" min="0" step="1000"></label>
+<button id="reset" class="text-button">Reset filters</button>
+</div>
+</section>
+<section id="insightsPanel" hidden aria-label="Application analytics"></section>\n<section id="watchPanel" hidden aria-label="Program watchlist">
+<div class="watch-top"><div><h2>Program watchlist</h2><p class="meta">Official pages and marketplaces to check directly. These are not verified open listings.</p></div>
+<label>Category <select id="watchCategory"><option value="">All categories</option></select></label></div>
+<div id="watchResults" class="watch-results"></div></section>
+<div id="resultHead" class="results-head"><div><h2 id="resultsTitle">Browse opportunities</h2><span id="resultCount" role="status"></span></div><button id="export" class="button subtle">Export shortlist</button></div>
+<div id="resultLayout" class="results-layout">
+<section id="results" class="results" aria-label="Opportunity results"></section>
+<aside id="detail" class="detail" aria-label="Selected opportunity" tabindex="-1"></aside>
+</div>
+<footer>Remote describes work mode, not work authorization. Check location rules and the original posting before applying.</footer>
+</main>
+</div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="presetDialog"><form id="presetForm" method="dialog">
+<div class="dialog-head"><div><span class="overline">LOCAL WORKSPACE</span><h2>Save this search</h2></div><button type="button" class="close" data-close="presetDialog" aria-label="Close">×</button></div>
+<label class="body-label">Search name<input id="presetName" maxlength="60" required placeholder="Remote AI/ML from India"></label>
+<div class="line"><button type="submit" class="button primary">Save search</button><span id="presetStatus" role="status"></span></div>
+</form></dialog>
+<dialog id="trackerDialog"><form id="trackerForm" method="dialog">
+<div class="dialog-head"><div><span class="overline">PRIVATE APPLICATION TRACKER</span><h2>Application details</h2><p id="trackerFor"></p></div><button type="button" class="close" data-close="trackerDialog" aria-label="Close">×</button></div>
+<div class="form-grid">
+<label>Status<select id="trackerStage"></select></label>
+<label>Applied on<input id="appliedOn" type="date"></label>
+<label>Next action due<input id="followupOn" type="date"></label>
+</div><label class="body-label">Notes<textarea rows="5" id="trackerNotes" maxlength="2000" placeholder="What you sent, next step, or a question for the interview…"></textarea></label>
+<div class="line"><button type="submit" class="button primary">Save application details</button><span id="trackerStatus" role="status"></span></div>
+</form></dialog>
+<dialog id="profileDialog"><form id="profileForm" method="dialog">
+<div class="dialog-head"><div><span class="overline">LOCAL PREFERENCES</span><h2>Profile &amp; refresh</h2></div><button type="button" class="close" data-close="profileDialog" aria-label="Close">×</button></div>
+<p>Confirm your details to compare them with requirements actually stated in listings. Nothing in your profile is sent to employers.</p>
+<div class="form-grid">
+<label>Degree or branch<input id="pDegree" maxlength="120"></label>
+<label>Degree type<select id="pLevel"><option value="integrated">Integrated dual degree</option><option value="bachelor">Bachelor's</option><option value="master">Master's</option><option value="other">Other</option></select></label>
+<label>Graduation year or month<input id="pGrad" placeholder="2028 or 2028-05" maxlength="7"></label>
+<label>Professional experience (years)<input id="pExperience" type="number" min="0" max="65" step="0.1" placeholder="Leave blank if unsure"></label>
+</div>
+<div class="line checks"><label><input id="pConfirm" type="checkbox"> My graduation date is correct</label><label><input id="pEnrolled" type="checkbox"> Currently enrolled</label><label><input id="pCompleted" type="checkbox"> Degree already awarded</label></div>
+<div class="line"><button id="pSave" type="submit" class="button primary">Save profile</button><span id="pStatus" role="status"></span></div>
+<hr>
+<h3>Daily refresh</h3><p>Runs at 9:00 a.m. Windows local time while your PC is awake and you’re signed in. It does not send email or wake the PC.</p>
+<div class="line"><button id="scheduleEnable" class="button subtle" type="button">Enable daily refresh</button><button id="scheduleDisable" class="button quiet" type="button">Disable</button></div>
+<p id="scheduleStatus" role="status"></p>
+</form></dialog>
+<dialog id="coverageDialog"><div class="dialog-head"><div><span class="overline">TRANSPARENT SOURCES</span><h2>Sources &amp; coverage</h2></div><button class="close" data-close="coverageDialog" aria-label="Close">×</button></div><div id="coverageBody"></div></dialog>
+<dialog id="mailDialog"><div class="dialog-head"><div><span class="overline">DRAFT ONLY · NEVER AUTO-SENDS</span><h2>Cold email composer</h2><p id="mailFor"></p></div><button class="close" data-close="mailDialog" aria-label="Close">×</button></div>
+<div class="contact-panel"><div class="line"><h3>Published hiring contact</h3><button id="contactRetry" class="button subtle">Check posting</button></div><p id="contactStatus" role="status">Waiting for lookup…</p><div id="contactResults"></div></div>
+<div class="form-grid"><label>To<input id="mailTo" type="email" maxlength="254" placeholder="No address guessed" autocomplete="off"></label><label>Subject<input id="mailSubject" maxlength="300"></label></div>
+<label class="body-label">Message<textarea id="mailBody" rows="8" maxlength="8000"></textarea></label>
+<small class="note">Add your own evidence and review the recipient. Attach a CV yourself if appropriate. Nothing is sent here.</small>
+<div class="line mail-actions"><button id="mailSend" class="button primary">Open in email app</button><button id="mailSave" class="button subtle">Save draft</button><button id="mailCopy" class="button quiet">Copy text</button></div>
+<p id="mailStatus" role="status"></p></dialog>
+</body></html>

@@ -1,0 +1,1 @@
+{"name":"opportunity-radar","private":true,"type":"commonjs","scripts":{"test":"node test_desktop_poll.cjs && node test_relevance.cjs"}}

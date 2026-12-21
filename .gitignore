@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+state.json
+state-*.json
+refresh.lock
+*.lock
+runtime/
+dist/
+*.exe
+*.zip
+*.syso
+launcher/radar.ico

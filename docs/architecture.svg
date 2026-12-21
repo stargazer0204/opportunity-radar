@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="260" viewBox="0 0 960 260" role="img" aria-labelledby="title desc">
+<title id="title">Opportunity Radar architecture</title><desc id="desc">Public feeds are normalized by Python and saved locally. A loopback dashboard presents the SQLite analytics view and an in-browser TF-IDF ranker.</desc>
+<defs><linearGradient id="bg"><stop stop-color="#102334"/><stop offset="1" stop-color="#11182a"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64ddbb"/></marker></defs>
+<rect x="1" y="1" width="958" height="258" rx="21" fill="url(#bg)" stroke="#304459"/>
+<g font-family="system-ui,sans-serif"><text x="34" y="51" font-size="13" font-weight="700" letter-spacing="2" fill="#64ddbb">OPPORTUNITY RADAR / DATA FLOW</text>
+<g fill="#0f1a2c" stroke="#3c5269"><rect x="32" y="94" width="184" height="110" rx="12"/><rect x="259" y="94" width="188" height="110" rx="12"/><rect x="490" y="94" width="189" height="110" rx="12"/><rect x="722" y="94" width="205" height="110" rx="12"/></g>
+<g stroke="#64ddbb" stroke-width="2" marker-end="url(#arrow)"><path d="M221 149H251"/><path d="M452 149H482"/><path d="M684 149H714"/></g>
+<g fill="#eef6ff" font-size="18" font-weight="700"><text x="48" y="134">Public sources</text><text x="276" y="134">Python pipeline</text><text x="508" y="134">Local storage</text><text x="741" y="134">Dashboard</text></g>
+<g fill="#afd0e5" font-size="13"><text x="48" y="158">ATS APIs and RSS</text><text x="48" y="180">Source attribution</text><text x="276" y="158">Normalize and dedupe</text><text x="276" y="180">Keep stale data labelled</text><text x="508" y="158">JSON saves &amp; cache</text><text x="508" y="180">SQLite KPI queries</text><text x="741" y="158">TF-IDF skill ranking</text><text x="741" y="180">Discovery and pipeline</text></g></g></svg>
